@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Task Management Application</h1>
+
+    <p class="subtitle">
+        Manage your daily tasks efficiently
+    </p>
+
+    <!-- Authentication Section -->
+
+    <div id="authSection">
+
+        <input type="text" id="username" placeholder="Enter Username">
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <div class="auth-buttons">
+
+            <button onclick="register()">
+                Register
+            </button>
+
+            <button onclick="login()">
+                Login
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Task Section -->
+
+    <div id="taskSection" style="display:none;">
+
+        <div class="top-bar">
+
+            <h2>
+                Welcome <span id="userDisplay"></span>
+            </h2>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <input type="text" id="searchInput"
+        placeholder="Search Task"
+        onkeyup="searchTask()">
+
+        <!-- Task Input -->
+
+        <div class="task-input">
+
+            <input type="text" id="taskInput"
+            placeholder="Enter Task">
+
+            <input type="date" id="dueDate">
+
+            <select id="priority">
+
+                <option value="Low">Low Priority</option>
+
+                <option value="Medium">Medium Priority</option>
+
+                <option value="High">High Priority</option>
+
+            </select>
+
+            <select id="taskStatus">
+
+                <option value="Pending">Pending</option>
+
+                <option value="In Progress">In Progress</option>
+
+                <option value="Completed">Completed</option>
+
+            </select>
+
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+        </div>
+
+        <!-- Filter -->
+
+        <div class="filter-box">
+
+            <select id="filterStatus"
+            onchange="filterTasks()">
+
+                <option value="All">All Tasks</option>
+
+                <option value="Pending">Pending</option>
+
+                <option value="In Progress">In Progress</option>
+
+                <option value="Completed">Completed</option>
+
+            </select>
+
+        </div>
+
+        <!-- Task Counter -->
+
+        <div class="task-count">
+
+            <p>Total Tasks:
+                <span id="totalTasks">0</span>
+            </p>
+
+            <p>Completed:
+                <span id="completedTasks">0</span>
+            </p>
+
+        </div>
+
+        <!-- Task List -->
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
